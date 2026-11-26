@@ -46,9 +46,9 @@
 <section class="auth">
   <h1>Регистрация и вход</h1>
   <p>Введите имя пользователя и пароль, если такого пользователя нет, то он будет создан.</p>
-  <p>Здесь страницы открыты для просмотра. Имя и пароль сохраняются, когда сайт запущен на компьютере.</p>
+  <p>Имя запоминается в этом браузере. Если пользователя ещё нет, он будет создан.</p>
   
-  <form class="form-horizontal" action="#" method="post">
+  <form class="form-horizontal" id="login-form" action="" method="get">
     <div class="form-group">
       <label class="form-label">Имя</label>
       <input class="form-control" type="text" name="username" placeholder="Введите имя">
@@ -66,6 +66,7 @@
      <p>There is no substitute.</p>
      <p class="copy">Учебный сервер по сайту Kemal Zeitulaev. Фото те же, что на полном сайте.</p>
    </footer>
+   <script src="../scripts/auth.js"></script>
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
  </body>
 </html>
