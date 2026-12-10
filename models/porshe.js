@@ -1,7 +1,7 @@
 var mongoose = require('mongoose');
 var Schema = mongoose.Schema;
 
-var porscheSchema = new Schema({
+var porsheSchema = new Schema({
   title: String,
   nick: {
     type: String,
@@ -16,4 +16,4 @@ var porscheSchema = new Schema({
   }
 });
 
-module.exports.Porsche = mongoose.model("Porsche", porscheSchema, "porsche");
+module.exports.Porshe = mongoose.model("Porshe", porsheSchema, "porshe");
