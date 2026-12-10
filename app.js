@@ -6,11 +6,11 @@ var logger = require('morgan');
 var mongoose = require('mongoose');
 mongoose.connect('mongodb://localhost/porshe2026');
 var session = require('express-session');
-var MongoStore = require('connect-mongo');
+var MongoStore = require('connect-mongo').MongoStore;
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
-var indexPorsche = require('./routes/porsche');
+var indexPorshe = require('./routes/porshe');
 
 var app = express();
 
@@ -31,7 +31,7 @@ app.use(session({
   proxy: true,
   resave: true,
   saveUninitialized: true,
-  store: MongoStore.create({ mongoUrl: 'mongodb://localhost/porshe2026' })
+  store: new MongoStore({ mongoUrl: 'mongodb://localhost/porshe2026' })
 }));
 
 app.use(function(req, res, next) {
@@ -41,7 +41,7 @@ app.use(function(req, res, next) {
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-app.use('/porsche', indexPorsche);
+app.use('/porshe', indexPorshe);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
