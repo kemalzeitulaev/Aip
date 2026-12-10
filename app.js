@@ -9,7 +9,7 @@ var session = require('express-session');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
-var indexPorsche = require('./routes/porsche');
+var indexPorshe = require('./routes/porshe');
 
 var app = express();
 
@@ -34,7 +34,7 @@ app.use(session({
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-app.use('/porsche', indexPorsche);
+app.use('/porshe', indexPorshe);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
