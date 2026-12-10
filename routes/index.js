@@ -1,25 +1,20 @@
 var express = require('express');
 var router = express.Router();
 
-/* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+router.get('/', function(req, res) {
+  res.render('index', { title: 'Porsche' });
 });
 
-
-/* Страница Коржика */
-router.get('/korzhik', function(req, res, next) {
-  res.send("<h1>Страница Коржика</h1>")
+router.get('/911', function(req, res) {
+  res.send("<h1>911</h1>");
 });
 
-/* Страница Карамельки */
-router.get('/karamelka', function(req, res, next) {
-  res.send("<h1>Страница Карамельки</h1>")
+router.get('/gt3', function(req, res) {
+  res.send("<h1>GT3 RS</h1>");
 });
 
-/* Страница Компота */
-router.get('/kompot', function(req, res, next) {
-  res.send("<h1>Страница Компота</h1>")
+router.get('/taycan', function(req, res) {
+  res.send("<h1>Taycan</h1>");
 });
 
 module.exports = router;
