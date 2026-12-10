@@ -1,45 +1,59 @@
 var express = require('express');
-var router = express.Router();
 var User = require('../models/user').User;
+var router = express.Router();
 
-/* GET home page. */
-router.get('/', function(req, res, next) {
+router.get('/', function(req, res) {
   req.session.greeting = 'Hi!!!';
   res.render('index', { title: 'Porsche', counter: req.session.counter });
 });
 
-/* GET login/registration page. */
-router.get('/logreg', function(req, res, next) {
+router.get('/logreg', function(req, res) {
   res.render('logreg', { title: 'Вход', error: null });
 });
 
 router.post('/logreg', async function(req, res, next) {
+  var body = req.body || {};
+  var username = typeof body.username === 'string' ? body.username.trim() : '';
+  var password = body.password;
+  if (!username || typeof password !== 'string' || !password.trim()) {
+    return res.status(400).render('logreg', { title: 'Вход', error: 'Введите имя и пароль' });
+  }
+
   try {
-    var username = req.body.username;
-    var password = req.body.password;
-    var users = await User.find({ username: username });
-    if (!users.length) {
-      var user = new User({ username: username, password: password });
-      await user.save();
-      req.session.user_id = user._id;
-      res.redirect('/');
-    } else {
-      var foundUser = users[0];
-      if (foundUser.checkPassword(password)) {
-        req.session.user_id = foundUser._id;
-        res.redirect('/');
-      } else {
-        res.render('logreg', { title: 'Вход', error: 'Пароль не верный' });
+    var user = await User.findOne({ username });
+    if (!user) {
+      try {
+        user = await User.create({ username, password });
+      } catch (error) {
+        if (error.code !== 11000) throw error;
+        user = await User.findOne({ username });
+        if (!user) throw error;
       }
     }
-  } catch (err) {
-    next(err);
+
+    if (!user.checkPassword(password)) {
+      return res.status(401).render('logreg', { title: 'Вход', error: 'Пароль не верный' });
+    }
+
+    var counter = req.session.counter;
+    req.session.regenerate(function(error) {
+      if (error) return next(error);
+      req.session.user_id = user._id;
+      req.session.counter = counter;
+      req.session.save(function(saveError) {
+        if (saveError) return next(saveError);
+        res.redirect('/');
+      });
+    });
+  } catch (error) {
+    next(error);
   }
 });
 
 router.post('/logout', function(req, res, next) {
-  req.session.destroy(function() {
-    res.locals.user = null;
+  req.session.destroy(function(error) {
+    if (error) return next(error);
+    res.clearCookie('connect.sid');
     res.redirect('/');
   });
 });

@@ -1,13 +1,13 @@
 const mongoose = require('mongoose');
-var Porsche = require('./models/porsche.js').Porsche;
+var Porshe = require('./models/porshe.js').Porshe;
 
 async function main() {
-  await mongoose.connect('mongodb://127.0.0.1:27017/testMongoose2026');
-  var car = new Porsche({
-    title: "911",
-    nick: "911"
-  });
-  await car.save();
+  await mongoose.connect('mongodb://127.0.0.1:27017/porshe_mongoose_demo');
+  var car = await Porshe.findOneAndUpdate(
+    { nick: '911' },
+    { title: '911' },
+    { upsert: true, returnDocument: 'after' }
+  );
   console.log('saved', car.nick);
   await mongoose.disconnect();
 }

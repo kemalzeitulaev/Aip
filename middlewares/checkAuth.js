@@ -1,4 +1,4 @@
 module.exports = function(req, res, next) {
-  if (!req.session.user_id) res.redirect('/');
+  if (!res.locals.user) res.redirect('/');
   else next();
 };

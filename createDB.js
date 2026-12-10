@@ -1,25 +1,22 @@
 const { MongoClient } = require('mongodb');
-var data = require("./data.js").data;
+const { mongoUri } = require('./config');
+const { data } = require('./data');
 
-const url = 'mongodb://localhost:27017';
-const client = new MongoClient(url);
-
-const dbName = 'porshe2026';
-
-async function main() {
-  await client.connect();
-  console.log('Connected successfully to server');
-  const db = client.db(dbName);
-  const collection = db.collection('porsche');
-
-  await collection.deleteMany({});
-  const insertResult = await collection.insertMany(data);
-  console.log('Inserted documents =>', insertResult);
-
-  return 'done.';
+async function seed() {
+  const client = new MongoClient(mongoUri);
+  try {
+    await client.connect();
+    const collection = client.db().collection('porshe');
+    await collection.bulkWrite(data.map(car => ({
+      replaceOne: { filter: { nick: car.nick }, replacement: car, upsert: true }
+    })));
+    console.log(`Загружено моделей: ${data.length}`);
+  } finally {
+    await client.close();
+  }
 }
 
-main()
-  .then(console.log)
-  .catch(console.error)
-  .finally(() => client.close());
+seed().catch(error => {
+  console.error(error.message);
+  process.exitCode = 1;
+});
