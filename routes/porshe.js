@@ -1,9 +1,9 @@
 var express = require('express');
 var router = express.Router();
 
-/* GET porsche listing. */
+/* GET porshe listing. */
 router.get('/', function(req, res, next) {
-  res.send('Новый маршрутизатор, для маршрутов, начинающихся с porsche');
+  res.send('Новый маршрутизатор, для маршрутов, начинающихся с porshe');
 });
 
 /* Страница модели */
