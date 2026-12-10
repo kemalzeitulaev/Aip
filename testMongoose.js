@@ -1,15 +1,15 @@
 const mongoose = require('mongoose');
 
 async function main() {
-  await mongoose.connect('mongodb://127.0.0.1:27017/testMongoose2026');
+  await mongoose.connect('mongodb://127.0.0.1:27017/porshe_mongoose_demo');
   var schema = mongoose.Schema({ name: String });
-  schema.methods.meow = function() {
-    console.log(this.name + " сказал мяу");
+  schema.methods.printName = function() {
+    console.log(this.name);
   };
-  const Cat = mongoose.model('Cat', schema);
-  const kitty = new Porsche({ name: 'Пушок' });
-  await kitty.save();
-  kitty.meow();
+  const Porshe = mongoose.model('Porshe', schema);
+  const car = new Porshe({ name: '911' });
+  await car.save();
+  car.printName();
   await mongoose.disconnect();
 }
 
