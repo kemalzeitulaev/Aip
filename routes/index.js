@@ -15,7 +15,7 @@ router.get('/logreg', function(req, res, next) {
 router.post('/logreg', function(req, res, next) {
   var username = req.body.username;
   var password = req.body.password;
-  console.log(username, password);
+  if (!username || !password) return res.status(400).send('Введите имя и пароль');
   res.send('Принято: ' + username);
 });
 
