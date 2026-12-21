@@ -6,6 +6,7 @@ var logger = require('morgan');
 var mongoose = require('mongoose');
 var config = require('./config');
 var session = require('express-session');
+var { MongoStore } = require('connect-mongo');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -29,7 +30,8 @@ app.use(session({
   secret: config.sessionSecret,
   cookie: { maxAge: 60 * 1000 },
   resave: false,
-  saveUninitialized: true
+  saveUninitialized: false,
+  store: new MongoStore({ mongoUrl: config.mongoUri })
 }));
 
 app.use('/', indexRouter);
