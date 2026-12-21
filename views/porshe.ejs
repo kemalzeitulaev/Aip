@@ -1,13 +1,13 @@
-<!DOCTYPE html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8">
-    <title><%= title %></title>
-    <link rel="stylesheet" href="/stylesheets/style.css">
-  </head>
-  <body>
+<% layout('./layout/page.ejs') %>
+
+<article class="model">
+  <div class="model-media">
+    <img src="<%= picture %>" alt="<%= title %>">
+  </div>
+  <div class="model-copy">
+    <p class="eyebrow"><%= eyebrow %></p>
     <h1><%= title %></h1>
-    <img src="<%= picture %>" alt="Porsche <%= title %>">
-    <p><%= desc %></p>
-  </body>
-</html>
+    <p class="lead"><%= desc %></p>
+    <a class="btn" href="<%= page %>">Открыть на сайте Porsche</a>
+  </div>
+</article>
