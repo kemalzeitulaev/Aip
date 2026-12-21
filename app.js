@@ -34,6 +34,11 @@ app.use(session({
   store: new MongoStore({ mongoUrl: config.mongoUri })
 }));
 
+app.use(function(req, res, next) {
+  req.session.counter = req.session.counter + 1 || 1;
+  next();
+});
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/porshes', porshesRouter);
