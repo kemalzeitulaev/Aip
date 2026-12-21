@@ -1,6 +1,7 @@
 var createError = require('http-errors');
 var express = require('express');
 var Porshe = require('../models/porshe').Porshe;
+var checkAuth = require('../middlewares/checkAuth');
 var router = express.Router();
 
 var site = 'https://kemalzeitulaev.github.io/Aip';
@@ -14,7 +15,7 @@ router.get('/', function(req, res) {
   res.send('Модели Porsche: 911, GT3 RS и Taycan');
 });
 
-router.get('/:nick', async function(req, res, next) {
+router.get('/:nick', checkAuth, async function(req, res, next) {
   try {
     var car = await Porshe.findOne({ nick: req.params.nick });
     if (!car) return next(createError(404, 'Модель не найдена'));
