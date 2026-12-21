@@ -8,7 +8,7 @@ router.get('/', function(req, res) {
 });
 
 router.get('/logreg', function(req, res) {
-  res.render('logreg', { title: 'Вход' });
+  res.render('logreg', { title: 'Вход', error: null });
 });
 
 router.post('/logreg', async function(req, res, next) {
@@ -16,7 +16,7 @@ router.post('/logreg', async function(req, res, next) {
   var username = typeof body.username === 'string' ? body.username.trim() : '';
   var password = body.password;
   if (!username || typeof password !== 'string' || !password.trim()) {
-    return res.status(400).render('logreg', { title: 'Вход' });
+    return res.status(400).render('logreg', { title: 'Вход', error: 'Введите имя и пароль' });
   }
 
   try {
@@ -32,7 +32,7 @@ router.post('/logreg', async function(req, res, next) {
     }
 
     if (!user.checkPassword(password)) {
-      return res.status(401).render('logreg', { title: 'Вход' });
+      return res.status(401).render('logreg', { title: 'Вход', error: 'Пароль не верный' });
     }
 
     var counter = req.session.counter;
