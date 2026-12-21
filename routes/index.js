@@ -1,25 +1,53 @@
 var express = require('express');
+var User = require('../models/user').User;
 var router = express.Router();
 
-/* GET home page. */
-router.get('/', function(req, res, next) {
+router.get('/', function(req, res) {
   req.session.greeting = 'Hi!!!';
   res.render('index', { title: 'Porsche', counter: req.session.counter });
 });
 
-/* GET login/registration page. */
-router.get('/logreg', function(req, res, next) {
+router.get('/logreg', function(req, res) {
   res.render('logreg', { title: 'Вход' });
 });
 
-router.post('/logreg', function(req, res) {
-  var username = req.body.username;
-  var password = req.body.password;
-  if (typeof username !== 'string' || !username.trim() ||
-      typeof password !== 'string' || !password.trim()) {
-    return res.status(400).send('Введите имя и пароль');
+router.post('/logreg', async function(req, res, next) {
+  var body = req.body || {};
+  var username = typeof body.username === 'string' ? body.username.trim() : '';
+  var password = body.password;
+  if (!username || typeof password !== 'string' || !password.trim()) {
+    return res.status(400).render('logreg', { title: 'Вход' });
   }
-  res.type('text').send('Принято: ' + username.trim());
+
+  try {
+    var user = await User.findOne({ username });
+    if (!user) {
+      try {
+        user = await User.create({ username, password });
+      } catch (error) {
+        if (error.code !== 11000) throw error;
+        user = await User.findOne({ username });
+        if (!user) throw error;
+      }
+    }
+
+    if (!user.checkPassword(password)) {
+      return res.status(401).render('logreg', { title: 'Вход' });
+    }
+
+    var counter = req.session.counter;
+    req.session.regenerate(function(error) {
+      if (error) return next(error);
+      req.session.user_id = user._id;
+      req.session.counter = counter;
+      req.session.save(function(saveError) {
+        if (saveError) return next(saveError);
+        res.redirect('/');
+      });
+    });
+  } catch (error) {
+    next(error);
+  }
 });
 
 module.exports = router;
