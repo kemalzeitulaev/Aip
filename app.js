@@ -41,6 +41,8 @@ app.use(function(req, res, next) {
 
 app.locals.nav = [];
 app.use(require('./middlewares/createMenu.js'));
+app.locals.user = null;
+app.use(require('./middlewares/createUser.js'));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
