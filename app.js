@@ -3,11 +3,14 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var mongoose = require('mongoose');
+var config = require('./config');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 
 var app = express();
+app.dbReady = mongoose.connect(config.mongoUri, { serverSelectionTimeoutMS: 5000 });
 
 // view engine setup
 app.engine('ejs', require('ejs-locals'));
